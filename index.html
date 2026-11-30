@@ -1,54 +1,90 @@
 <!DOCTYPE html>
 <html lang="th" data-theme="light">
 <head>
+    <!-- Viewport and character set for responsive display across mobile, tablet, and desktop -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work Hub & Dashboard</title>
-    <!-- Google Fonts: Kanit -->
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Work Hub &amp; Dashboard — AI Neural Command Center</title>
+
+    <!-- Load Tailwind CSS utility classes alongside custom AI animations and theme variables -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load Kanit font for Thai and English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        /* =====================================================================
+           AI Neural Theme Tokens (Light & Dark Mode)
+           ===================================================================== */
         :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --item-bg: #fafafa;
-            --item-hover-bg: #ffffff;
-            --icon-bg: #ffffff;
-            --text-main: #1f2937;
-            --text-heading: #111827;
-            --text-sub: #6b7280;
+            --bg-color: #f3f7ff;
+            --bg-gradient-top: rgba(59, 130, 246, 0.14);
+            --bg-gradient-bottom: rgba(139, 92, 246, 0.12);
+            --grid-line: rgba(37, 99, 235, 0.065);
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-border: rgba(148, 163, 184, 0.28);
+            --item-bg: rgba(255, 255, 255, 0.72);
+            --item-hover-bg: rgba(255, 255, 255, 0.98);
+            --icon-bg: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+            --text-main: #1e293b;
+            --text-heading: #0f172a;
+            --text-sub: #475569;
             --primary-tools: #2563eb;
             --primary-ops: #059669;
             --primary-other: #d97706;
             --hover-tools: #1d4ed8;
             --hover-ops: #047857;
             --hover-other: #b45309;
-            --border-color: #e5e7eb;
-            --divider-color: #f3f4f6;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --glow-tools: rgba(37, 99, 235, 0.24);
+            --glow-ops: rgba(5, 150, 105, 0.24);
+            --glow-other: rgba(217, 119, 6, 0.24);
+            --border-color: rgba(203, 213, 225, 0.75);
+            --divider-color: rgba(226, 232, 240, 0.9);
+            --shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(37, 99, 235, 0.06);
+            --shadow-hover: 0 20px 38px -12px rgba(15, 23, 42, 0.18), 0 8px 18px -6px rgba(37, 99, 235, 0.14);
+            --orb-1: rgba(59, 130, 246, 0.22);
+            --orb-2: rgba(139, 92, 246, 0.20);
+            --orb-3: rgba(16, 185, 129, 0.16);
+            --scanline-opacity: 0.04;
         }
 
         [data-theme="dark"] {
-            --bg-color: #0b1120;
-            --card-bg: #111827;
-            --item-bg: #1e293b;
-            --item-hover-bg: #273549;
-            --icon-bg: #0f172a;
-            --text-main: #f3f4f6;
-            --text-heading: #ffffff;
-            --text-sub: #9ca3af;
-            --primary-tools: #3b82f6;
-            --primary-ops: #10b981;
-            --primary-other: #f59e0b;
-            --hover-tools: #60a5fa;
-            --hover-ops: #34d399;
-            --hover-other: #fbbf24;
-            --border-color: #1f2937;
-            --divider-color: #1f2937;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.35), 0 2px 4px -1px rgba(0, 0, 0, 0.25);
-            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.35);
+            --bg-color: #060a14;
+            --bg-gradient-top: rgba(56, 189, 248, 0.16);
+            --bg-gradient-bottom: rgba(168, 85, 247, 0.15);
+            --grid-line: rgba(56, 189, 248, 0.065);
+            --card-bg: rgba(13, 20, 38, 0.78);
+            --card-border: rgba(56, 189, 248, 0.20);
+            --item-bg: rgba(19, 29, 53, 0.76);
+            --item-hover-bg: rgba(27, 41, 74, 0.95);
+            --icon-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(49, 46, 129, 0.45) 100%);
+            --text-main: #e2e8f0;
+            --text-heading: #f8fafc;
+            --text-sub: #94a3b8;
+            --primary-tools: #38bdf8;
+            --primary-ops: #34d399;
+            --primary-other: #fbbf24;
+            --hover-tools: #0284c7;
+            --hover-ops: #10b981;
+            --hover-other: #f59e0b;
+            --glow-tools: rgba(56, 189, 248, 0.28);
+            --glow-ops: rgba(52, 211, 153, 0.28);
+            --glow-other: rgba(251, 191, 36, 0.28);
+            --border-color: rgba(51, 65, 85, 0.72);
+            --divider-color: rgba(51, 65, 85, 0.65);
+            --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.06);
+            --shadow-hover: 0 22px 44px -12px rgba(0, 0, 0, 0.82), 0 0 24px rgba(56, 189, 248, 0.14);
+            --orb-1: rgba(56, 189, 248, 0.24);
+            --orb-2: rgba(168, 85, 247, 0.22);
+            --orb-3: rgba(16, 185, 129, 0.18);
+            --scanline-opacity: 0.07;
         }
 
+        /* =====================================================================
+           Base & Typography
+           ===================================================================== */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -56,68 +92,398 @@
             font-family: 'Kanit', sans-serif;
         }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding: 2rem 1rem;
-            min-height: 100vh;
-            transition: background-color 0.25s ease, color 0.25s ease;
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* ปุ่มสลับโหมด */
+        body {
+            position: relative;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem 1rem 3.5rem;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* =====================================================================
+           Animated AI Neural Background, Grid & Floating Orbs
+           ===================================================================== */
+        .ai-ambient-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 10%, var(--bg-gradient-top), transparent 45%),
+                radial-gradient(circle at 85% 90%, var(--bg-gradient-bottom), transparent 48%);
+        }
+
+        /* Perspective neural mesh grid */
+        .ai-grid {
+            position: absolute;
+            inset: -60px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.25) 85%);
+            animation: gridDrift 26s linear infinite;
+        }
+
+        /* Subtle horizontal AI radar scan sweep */
+        .ai-scanline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 140px;
+            background: linear-gradient(
+                180deg,
+                transparent 0%,
+                rgba(56, 189, 248, var(--scanline-opacity)) 50%,
+                transparent 100%
+            );
+            animation: scanSweep 9s ease-in-out infinite;
+        }
+
+        /* Floating glowing neural orbs */
+        .neural-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(56px);
+            will-change: transform;
+        }
+
+        .neural-orb.orb-1 {
+            width: 340px;
+            height: 340px;
+            top: -70px;
+            left: -60px;
+            background: var(--orb-1);
+            animation: floatOrbA 16s ease-in-out infinite;
+        }
+
+        .neural-orb.orb-2 {
+            width: 380px;
+            height: 380px;
+            bottom: -90px;
+            right: -70px;
+            background: var(--orb-2);
+            animation: floatOrbB 20s ease-in-out infinite;
+        }
+
+        .neural-orb.orb-3 {
+            width: 260px;
+            height: 260px;
+            top: 42%;
+            left: 55%;
+            background: var(--orb-3);
+            animation: floatOrbC 18s ease-in-out infinite;
+        }
+
+        #neural-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        #main-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =====================================================================
+           Keyframes for Smooth AI Motion
+           ===================================================================== */
+        @keyframes gridDrift {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(44px, 44px, 0);
+            }
+        }
+
+        @keyframes scanSweep {
+            0% {
+                top: -160px;
+            }
+            50% {
+                top: 75%;
+            }
+            100% {
+                top: 110%;
+            }
+        }
+
+        @keyframes floatOrbA {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(65px, 45px, 0) scale(1.12);
+            }
+        }
+
+        @keyframes floatOrbB {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(-70px, -50px, 0) scale(1.14);
+            }
+        }
+
+        @keyframes floatOrbC {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(-45px, 35px, 0) scale(0.92);
+            }
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 24px, 0) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes itemEntrance {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 12px, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.85);
+                opacity: 0.85;
+            }
+            70% {
+                transform: scale(2.15);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(2.15);
+                opacity: 0;
+            }
+        }
+
+        @keyframes gradientTextShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* =====================================================================
+           Theme Toggle Button
+           ===================================================================== */
         .theme-toggle {
             position: fixed;
-            top: 1.25rem;
-            right: 1.25rem;
+            top: 1.15rem;
+            right: 1.15rem;
             z-index: 1000;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.5rem 0.95rem;
+            padding: 0.55rem 1rem;
             border-radius: 999px;
             border: 1px solid var(--border-color);
             background-color: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             color: var(--text-main);
             font-size: 0.875rem;
             font-weight: 500;
             cursor: pointer;
             box-shadow: var(--shadow);
-            transition: all 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
         .theme-toggle:hover {
-            transform: translateY(-1px);
+            transform: translateY(-2px);
             box-shadow: var(--shadow-hover);
+            border-color: var(--primary-tools);
         }
 
-        /* สไตล์ Dashboard */
+        .theme-toggle:active {
+            transform: scale(0.97);
+        }
+
+        /* =====================================================================
+           Dashboard Container, AI Header & Quick Search Bar
+           ===================================================================== */
         .container {
-            max-width: 1200px;
+            max-width: 1240px;
             margin: 0 auto;
-            padding-top: 1rem;
+            padding-top: 1.5rem;
         }
 
         header {
             text-align: center;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
+            animation: cardEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.35rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-heading);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            margin-bottom: 0.9rem;
+        }
+
+        .pulse-dot-wrap {
+            position: relative;
+            width: 9px;
+            height: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pulse-dot-core {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #10b981;
+        }
+
+        .pulse-dot-ring {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            background: #10b981;
+            animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
         }
 
         header h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: var(--text-heading);
-            margin-bottom: 0.5rem;
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.55rem;
+            background: linear-gradient(120deg, var(--text-heading) 0%, #2563eb 45%, #8b5cf6 75%, var(--text-heading) 100%);
+            background-size: 220% 220%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientTextShift 7s ease-in-out infinite;
+        }
+
+        [data-theme="dark"] header h1 {
+            background: linear-gradient(120deg, #f8fafc 0%, #38bdf8 45%, #c084fc 75%, #f8fafc 100%);
+            background-size: 220% 220%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         header p {
             color: var(--text-sub);
             font-size: 1rem;
+            max-width: 660px;
+            margin: 0 auto 1.35rem;
         }
 
+        /* Live Search Bar */
+        .search-bar-wrap {
+            max-width: 540px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input-box {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.65rem 1rem;
+            border-radius: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .search-input-box:focus-within {
+            border-color: var(--primary-tools);
+            box-shadow: var(--shadow-hover), 0 0 0 3px var(--glow-tools);
+            transform: translateY(-1px);
+        }
+
+        .search-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-heading);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-sub);
+        }
+
+        .search-clear-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0.2rem 0.55rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--item-bg);
+            color: var(--text-sub);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .search-clear-btn.visible {
+            display: inline-flex;
+        }
+
+        .search-clear-btn:hover {
+            color: var(--text-heading);
+            border-color: var(--primary-tools);
+        }
+
+        /* =====================================================================
+           Dashboard Grid & Glass AI Section Cards
+           ===================================================================== */
         .dashboard-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 2rem;
+            gap: 1.75rem;
         }
 
         @media (min-width: 768px) {
@@ -127,21 +493,61 @@
         }
 
         .section-card {
+            position: relative;
             background-color: var(--card-bg);
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 1.5rem;
             box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-            transition: background-color 0.25s ease, border-color 0.25s ease;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.3s ease;
+            animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .section-card:nth-child(1) {
+            animation-delay: 0.08s;
+        }
+
+        .section-card:nth-child(2) {
+            animation-delay: 0.18s;
+        }
+
+        .section-card:nth-child(3) {
+            animation-delay: 0.28s;
+        }
+
+        /* Top accent glow bar on cards */
+        .section-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-tools), #a855f7, transparent);
+            opacity: 0.65;
+        }
+
+        .section-card:hover {
+            box-shadow: var(--shadow-hover);
         }
 
         .section-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 0.75rem;
             padding-bottom: 1rem;
             margin-bottom: 1.25rem;
             border-bottom: 2px solid var(--divider-color);
+        }
+
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
 
         .section-header.tools {
@@ -162,42 +568,93 @@
             color: var(--text-heading);
         }
 
+        .section-count-pill {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: var(--item-bg);
+            color: var(--text-sub);
+            border: 1px solid var(--border-color);
+        }
+
+        /* =====================================================================
+           AI Link Cards with Sheen Sweep & Micro-Interactions
+           ===================================================================== */
         .link-list {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.95rem;
         }
 
         .link-item {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            padding: 1rem 1.25rem;
-            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
             border: 1px solid var(--border-color);
             text-decoration: none;
             color: var(--text-main);
             background-color: var(--item-bg);
-            transition: all 0.2s ease;
+            overflow: hidden;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.24s ease, border-color 0.24s ease;
+            animation: itemEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Diagonal light sheen across link card on hover */
+        .link-item::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.22),
+                transparent
+            );
+            transform: skewX(-20deg);
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        [data-theme="dark"] .link-item::after {
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(56, 189, 248, 0.12),
+                transparent
+            );
+        }
+
+        .link-item:hover::after {
+            left: 135%;
         }
 
         .link-item:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.008);
             box-shadow: var(--shadow-hover);
             background-color: var(--item-hover-bg);
         }
 
         .link-item.tools:hover {
             border-color: var(--primary-tools);
+            box-shadow: var(--shadow-hover), 0 0 18px var(--glow-tools);
         }
 
         .link-item.ops:hover {
             border-color: var(--primary-ops);
+            box-shadow: var(--shadow-hover), 0 0 18px var(--glow-ops);
         }
 
         .link-item.other:hover {
             border-color: var(--primary-other);
+            box-shadow: var(--shadow-hover), 0 0 18px var(--glow-other);
         }
 
         .link-info {
@@ -205,35 +662,51 @@
             align-items: center;
             gap: 0.85rem;
             min-width: 0;
+            z-index: 1;
         }
 
         .link-icon {
             font-size: 1.3rem;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             background: var(--icon-bg);
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .link-item:hover .link-icon {
+            transform: scale(1.08) rotate(-4deg);
         }
 
         .link-text {
             font-weight: 500;
-            font-size: 1rem;
-            line-height: 1.35;
+            font-size: 0.98rem;
+            line-height: 1.38;
+            color: var(--text-heading);
         }
 
         .btn-action {
-            font-size: 0.875rem;
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+            padding: 0.42rem 0.82rem;
+            border-radius: 8px;
             color: #ffffff;
-            font-weight: 400;
+            font-weight: 500;
             flex-shrink: 0;
-            transition: background-color 0.2s ease;
+            z-index: 1;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .link-item:hover .btn-action {
+            transform: translateX(2px);
         }
 
         .btn-tools {
@@ -259,31 +732,112 @@
         .link-item.other:hover .btn-other {
             background-color: var(--hover-other);
         }
+
+        /* Empty filter state message */
+        .empty-search-state {
+            display: none;
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            margin-top: 1.5rem;
+            border-radius: 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(14px);
+            color: var(--text-sub);
+        }
+
+        .empty-search-state.visible {
+            display: block;
+            animation: cardEntrance 0.35s ease both;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .ai-grid,
+            .ai-scanline,
+            .neural-orb,
+            header,
+            header h1,
+            .section-card,
+            .link-item,
+            .pulse-dot-ring {
+                animation: none !important;
+            }
+            #neural-canvas {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- ปุ่มสลับโหมดสว่าง / โหมดมืด -->
+    <!-- Ambient AI background grid, floating neural orbs, and radar sweep -->
+    <div class="ai-ambient-layer" aria-hidden="true">
+        <div class="ai-grid"></div>
+        <div class="ai-scanline"></div>
+        <div class="neural-orb orb-1"></div>
+        <div class="neural-orb orb-2"></div>
+        <div class="neural-orb orb-3"></div>
+    </div>
+
+    <!-- Interactive neural node & connection canvas -->
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+    <!-- Theme toggle button (persists in localStorage under workhub_theme_mode) -->
     <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="สลับโหมดการแสดงผล">
         <span id="theme-icon">🌙</span>
         <span id="theme-label">โหมดมืด</span>
     </button>
 
-    <!-- เนื้อหาหลัก -->
+    <!-- Main Work Hub Content -->
     <div id="main-content">
         <div class="container">
             <header>
+                <div class="ai-badge">
+                    <span class="pulse-dot-wrap" aria-hidden="true">
+                        <span class="pulse-dot-ring"></span>
+                        <span class="pulse-dot-core"></span>
+                    </span>
+                    <span>AI WORKSPACE READY</span>
+                </div>
                 <h1>ระบบรวบรวมลิงก์งาน (Work Hub)</h1>
                 <p>เลือกคลิกเข้าระบบการทำงานและระบบจัดการตามหมวดหมู่ด้านล่าง</p>
+
+                <!-- Live quick-search bar for filtering links -->
+                <div class="search-bar-wrap">
+                    <div class="search-input-box">
+                        <span aria-hidden="true">⚡</span>
+                        <input
+                            type="text"
+                            id="link-search-input"
+                            class="search-input"
+                            placeholder="ค้นหาระบบ เครื่องมือ หรือชีตงาน..."
+                            aria-label="ค้นหาระบบ เครื่องมือ หรือชีตงาน"
+                            oninput="filterLinks()"
+                        >
+                        <button
+                            type="button"
+                            id="search-clear-btn"
+                            class="search-clear-btn"
+                            onclick="clearSearch()"
+                            aria-label="ล้างคำค้นหา"
+                        >
+                            ล้าง ✕
+                        </button>
+                    </div>
+                </div>
             </header>
 
-            <div class="dashboard-grid">
+            <div class="dashboard-grid" id="dashboard-grid">
 
                 <!-- Group 1: เครื่องมือ -->
-                <div class="section-card">
+                <section class="section-card" data-category="tools">
                     <div class="section-header tools">
-                        <span style="font-size: 1.5rem;">🛠️</span>
-                        <h2 class="section-title">เครื่องมือ</h2>
+                        <div class="section-header-left">
+                            <span style="font-size: 1.5rem;">🛠️</span>
+                            <h2 class="section-title">เครื่องมือ</h2>
+                        </div>
+                        <span class="section-count-pill" id="count-tools">3 ระบบ</span>
                     </div>
                     <div class="link-list">
 
@@ -312,13 +866,16 @@
                         </a>
 
                     </div>
-                </div>
+                </section>
 
                 <!-- Group 2: หมวดระบบปฏิบัติการ -->
-                <div class="section-card">
+                <section class="section-card" data-category="ops">
                     <div class="section-header ops">
-                        <span style="font-size: 1.5rem;">💼</span>
-                        <h2 class="section-title">หมวดระบบปฏิบัติการ</h2>
+                        <div class="section-header-left">
+                            <span style="font-size: 1.5rem;">💼</span>
+                            <h2 class="section-title">หมวดระบบปฏิบัติการ</h2>
+                        </div>
+                        <span class="section-count-pill" id="count-ops">5 ระบบ</span>
                     </div>
                     <div class="link-list">
 
@@ -363,13 +920,16 @@
                         </a>
 
                     </div>
-                </div>
+                </section>
 
                 <!-- Group 3: หมวดอื่นๆ -->
-                <div class="section-card">
+                <section class="section-card" data-category="other">
                     <div class="section-header other">
-                        <span style="font-size: 1.5rem;">📁</span>
-                        <h2 class="section-title">หมวดอื่นๆ</h2>
+                        <div class="section-header-left">
+                            <span style="font-size: 1.5rem;">📁</span>
+                            <h2 class="section-title">หมวดอื่นๆ</h2>
+                        </div>
+                        <span class="section-count-pill" id="count-other">4 ระบบ</span>
                     </div>
                     <div class="link-list">
 
@@ -406,28 +966,45 @@
                         </a>
 
                     </div>
-                </div>
+                </section>
 
+            </div>
+
+            <!-- Message shown when search yields zero matching items -->
+            <div class="empty-search-state" id="empty-search-state">
+                <p style="font-size: 1.1rem; font-weight: 500; color: var(--text-heading); margin-bottom: 0.35rem;">
+                    ไม่พบระบบหรือลิงก์ที่ตรงกับคำค้นหา
+                </p>
+                <p style="font-size: 0.9rem;">ลองพิมพ์คำค้นหาอื่น หรือกดปุ่ม "ล้าง ✕" เพื่อแสดงรายการทั้งหมด</p>
             </div>
         </div>
     </div>
 
     <script>
+        /* =====================================================================
+           Theme Management with localStorage Persistence
+           ===================================================================== */
         const THEME_STORAGE_KEY = "workhub_theme_mode";
 
         function applyTheme(theme) {
-            const normalizedTheme = theme === "dark" ? "dark" : "light";
-            document.documentElement.setAttribute("data-theme", normalizedTheme);
-            localStorage.setItem(THEME_STORAGE_KEY, normalizedTheme);
+            try {
+                const normalizedTheme = theme === "dark" ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", normalizedTheme);
+                localStorage.setItem(THEME_STORAGE_KEY, normalizedTheme);
 
-            const iconEl = document.getElementById("theme-icon");
-            const labelEl = document.getElementById("theme-label");
-            if (normalizedTheme === "dark") {
-                iconEl.textContent = "☀️";
-                labelEl.textContent = "โหมดสว่าง";
-            } else {
-                iconEl.textContent = "🌙";
-                labelEl.textContent = "โหมดมืด";
+                const iconEl = document.getElementById("theme-icon");
+                const labelEl = document.getElementById("theme-label");
+                if (iconEl && labelEl) {
+                    if (normalizedTheme === "dark") {
+                        iconEl.textContent = "☀️";
+                        labelEl.textContent = "โหมดสว่าง";
+                    } else {
+                        iconEl.textContent = "🌙";
+                        labelEl.textContent = "โหมดมืด";
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to apply theme:", err);
             }
         }
 
@@ -436,10 +1013,199 @@
             applyTheme(currentTheme === "dark" ? "light" : "dark");
         }
 
-        // โหลดโหมดที่บันทึกไว้เมื่อเปิดหน้าเว็บ
-        (function initTheme() {
+        /* =====================================================================
+           Live Link Search & Category Count Updates
+           ===================================================================== */
+        function filterLinks() {
+            try {
+                const inputEl = document.getElementById("link-search-input");
+                const clearBtn = document.getElementById("search-clear-btn");
+                const emptyState = document.getElementById("empty-search-state");
+                if (!inputEl) return;
+
+                const query = inputEl.value.trim().toLowerCase();
+                if (clearBtn) {
+                    clearBtn.classList.toggle("visible", query.length > 0);
+                }
+
+                const sections = document.querySelectorAll(".section-card");
+                let totalVisible = 0;
+
+                sections.forEach((section) => {
+                    const category = section.getAttribute("data-category");
+                    const items = section.querySelectorAll(".link-item");
+                    let visibleInSection = 0;
+
+                    items.forEach((item) => {
+                        const text = (item.textContent || "").toLowerCase();
+                        const href = (item.getAttribute("href") || "").toLowerCase();
+                        const matched = !query || text.includes(query) || href.includes(query);
+
+                        item.style.display = matched ? "flex" : "none";
+                        if (matched) {
+                            visibleInSection += 1;
+                            totalVisible += 1;
+                        }
+                    });
+
+                    const badgeEl = document.getElementById(`count-${category}`);
+                    if (badgeEl) {
+                        badgeEl.textContent = `${visibleInSection} ระบบ`;
+                    }
+
+                    section.style.display = visibleInSection > 0 ? "block" : "none";
+                });
+
+                if (emptyState) {
+                    emptyState.classList.toggle("visible", totalVisible === 0);
+                }
+            } catch (err) {
+                console.error("Error filtering links:", err);
+            }
+        }
+
+        function clearSearch() {
+            const inputEl = document.getElementById("link-search-input");
+            if (inputEl) {
+                inputEl.value = "";
+                filterLinks();
+                inputEl.focus();
+            }
+        }
+
+        /* =====================================================================
+           Subtle 3D Tilt & Staggered Entrance Timing
+           ===================================================================== */
+        function initCardInteractions() {
+            const items = document.querySelectorAll(".link-item");
+            items.forEach((item, index) => {
+                item.style.animationDelay = `${Math.min(index * 0.045, 0.55)}s`;
+
+                item.addEventListener("mousemove", (e) => {
+                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                    const rect = item.getBoundingClientRect();
+                    const xRatio = (e.clientX - rect.left) / rect.width - 0.5;
+                    const yRatio = (e.clientY - rect.top) / rect.height - 0.5;
+                    const tiltX = (-yRatio * 5).toFixed(2);
+                    const tiltY = (xRatio * 6).toFixed(2);
+                    item.style.transform = `translateY(-3px) perspective(700px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+                });
+
+                item.addEventListener("mouseleave", () => {
+                    item.style.transform = "";
+                });
+            });
+        }
+
+        /* =====================================================================
+           AI Neural Particle Network Canvas
+           ===================================================================== */
+        function initNeuralCanvas() {
+            const canvas = document.getElementById("neural-canvas");
+            if (!canvas) return;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let nodes = [];
+            const pointer = { x: null, y: null, radius: 145 };
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const targetCount = Math.max(18, Math.min(46, Math.floor((width * height) / 36000)));
+                nodes = Array.from({ length: targetCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: 1.6 + Math.random() * 1.8
+                }));
+            }
+
+            window.addEventListener("resize", resizeCanvas);
+            window.addEventListener("mousemove", (e) => {
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+            });
+            window.addEventListener("mouseleave", () => {
+                pointer.x = null;
+                pointer.y = null;
+            });
+
+            resizeCanvas();
+
+            function drawFrame() {
+                try {
+                    ctx.clearRect(0, 0, width, height);
+                    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+                    const nodeColor = isDark ? "rgba(56, 189, 248, 0.55)" : "rgba(37, 99, 235, 0.36)";
+                    const linkBaseColor = isDark ? "56, 189, 248" : "37, 99, 235";
+                    const maxLinkDist = 135;
+
+                    for (let i = 0; i < nodes.length; i++) {
+                        const n = nodes[i];
+                        n.x += n.vx;
+                        n.y += n.vy;
+
+                        if (n.x < 0 || n.x > width) n.vx *= -1;
+                        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                        if (pointer.x !== null && pointer.y !== null) {
+                            const dxp = n.x - pointer.x;
+                            const dyp = n.y - pointer.y;
+                            const distP = Math.hypot(dxp, dyp);
+                            if (distP < pointer.radius && distP > 0.1) {
+                                const force = (pointer.radius - distP) / pointer.radius;
+                                n.x += (dxp / distP) * force * 0.9;
+                                n.y += (dyp / distP) * force * 0.9;
+                            }
+                        }
+
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                        ctx.fillStyle = nodeColor;
+                        ctx.fill();
+
+                        for (let j = i + 1; j < nodes.length; j++) {
+                            const m = nodes[j];
+                            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+                            if (dist < maxLinkDist) {
+                                const alpha = (1 - dist / maxLinkDist) * (isDark ? 0.22 : 0.14);
+                                ctx.beginPath();
+                                ctx.moveTo(n.x, n.y);
+                                ctx.lineTo(m.x, m.y);
+                                ctx.strokeStyle = `rgba(${linkBaseColor}, ${alpha.toFixed(3)})`;
+                                ctx.lineWidth = 1;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.error("Canvas animation error:", err);
+                }
+                requestAnimationFrame(drawFrame);
+            }
+
+            requestAnimationFrame(drawFrame);
+        }
+
+        /* =====================================================================
+           Initialization
+           ===================================================================== */
+        (function initWorkHub() {
             const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
             applyTheme(savedTheme || "light");
+            initCardInteractions();
+            initNeuralCanvas();
         })();
     </script>
 </body>
